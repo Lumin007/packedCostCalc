@@ -1,5 +1,10 @@
+#include <math.h>
 #include <stdio.h>
 #include <string.h>
+
+void print_usage() {
+    printf("Use -w Weight");
+}
 
 typedef struct {
     char street[30];
@@ -29,9 +34,18 @@ double price(const Paket *paket){
     return price;
 }
 
-int main() {
+int main(int argc, char* argv[]) {
+    if (argc != 3) {
+        printf("Error: Invalid number of arguments.\n");
+        print_usage();
+        return 1;
+    }
     Paket paket;
-    paket.weight = 3;
+    for (int i = 0; i < argc; i++) {
+        if (strcmp(argv[i], "-w") == 0) {
+            paket.weight = atof(argv[i + 1]);
+        }
+    }
     paket.height = 10;
     paket.length = 5;
     paket.width = 90;
@@ -42,7 +56,7 @@ int main() {
 
     const double total_cost = price(&paket);
 
-    printf("Adresse: %s, %s %s\nCost: %.2f Euro\n", paket.a.street, paket.a.postal_code, paket.a.city, total_cost);
+    printf("Adress: %s, %s %s\nCost: %.2f Euro\n", paket.a.street, paket.a.postal_code, paket.a.city, total_cost);
 
     return 0;
 }
